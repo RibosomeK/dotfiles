@@ -28,6 +28,10 @@ set -gx CLAUDE_CODE_SUBAGENT_MODEL deepseek-flash
 set -gx CLAUDE_CODE_EFFORT_LEVEL max
 set -gx CLAUDE_CODE_AUTO_COMPACT_WINDOW 786432
 
+function tmux
+    command tmux -f ~/.config/tmux/tmux.conf $argv
+end
+
 if not set -q TMUX
     tmux new-session -A -s fish
 end
