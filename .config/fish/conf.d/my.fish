@@ -32,6 +32,10 @@ function tmux
     command tmux -f ~/.config/tmux/tmux.conf $argv
 end
 
-if not set -q TMUX
+if status is-interactive; and not set -q TMUX
     tmux new-session -A -s fish
+end
+
+function pwsh
+    pwsh.exe -WorkingDirectory '~' $argv
 end
